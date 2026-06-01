@@ -15,6 +15,7 @@ import com.google.android.gms.maps.model.BitmapDescriptorFactory
 import com.google.android.gms.maps.CameraUpdateFactory
 import androidx.compose.ui.graphics.Color
 import com.google.maps.android.compose.Polygon
+import com.google.maps.android.compose.Polyline
 
 @Composable
 fun MapScreen() {
@@ -46,6 +47,12 @@ fun MapScreen() {
         LatLng(-16.398744, -71.536529),
         LatLng(-16.399178, -71.536289),
         LatLng(-16.399299, -71.536721)
+    )
+
+    val routePolyline = listOf(
+        LatLng(-16.398866, -71.536961), // Plaza de Armas
+        LatLng(-16.422704, -71.530830), // Parque Lambramani
+        LatLng(-16.432292, -71.509145)  // Mall Aventura
     )
 
     val cameraPositionState = rememberCameraPositionState {
@@ -102,6 +109,12 @@ fun MapScreen() {
                 strokeColor = Color.Red,
                 fillColor = Color.Blue,
                 strokeWidth = 5f
+            )
+
+            Polyline(
+                points = routePolyline,
+                color = Color.Magenta,
+                width = 8f
             )
         }
     }
