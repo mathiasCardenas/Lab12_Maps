@@ -1,11 +1,24 @@
 package com.tecsup.lab12_maps
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.material3.Button
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
 import com.google.maps.android.compose.GoogleMap
+import com.google.maps.android.compose.MapProperties
+import com.google.maps.android.compose.MapType
 import com.google.maps.android.compose.rememberCameraPositionState
 import com.google.maps.android.compose.rememberMarkerState
 import com.google.android.gms.maps.model.LatLng
@@ -13,13 +26,14 @@ import com.google.maps.android.compose.Marker
 import com.google.android.gms.maps.model.CameraPosition
 import com.google.android.gms.maps.model.BitmapDescriptorFactory
 import com.google.android.gms.maps.CameraUpdateFactory
-import androidx.compose.ui.graphics.Color
 import com.google.maps.android.compose.Polygon
 import com.google.maps.android.compose.Polyline
 
 @Composable
 fun MapScreen() {
     val arequipaLocation = LatLng(-16.4040102, -71.559611) // Arequipa, Perú
+
+    var selectedMapType by remember { mutableStateOf(MapType.NORMAL) }
 
     // Lista de ubicaciones adicionales
     val locations = listOf(
@@ -72,7 +86,10 @@ fun MapScreen() {
     Box(modifier = Modifier.fillMaxSize()) {
         GoogleMap(
             modifier = Modifier.fillMaxSize(),
-            cameraPositionState = cameraPositionState
+            cameraPositionState = cameraPositionState,
+            properties = MapProperties(
+                mapType = selectedMapType
+            )
         ) {
             // Marcador principal personalizado (Azul)
             Marker(
@@ -116,6 +133,29 @@ fun MapScreen() {
                 color = Color.Magenta,
                 width = 8f
             )
+        }
+
+        LazyRow(modifier = Modifier.padding(16.dp)) {
+            item {
+                Button(onClick = { selectedMapType = MapType.NORMAL }, modifier = Modifier.padding(end = 4.dp)) {
+                    Text("Normal")
+                }
+            }
+            item {
+                Button(onClick = { selectedMapType = MapType.HYBRID }, modifier = Modifier.padding(end = 4.dp)) {
+                    Text("Hybrid")
+                }
+            }
+            item {
+                Button(onClick = { selectedMapType = MapType.TERRAIN }, modifier = Modifier.padding(end = 4.dp)) {
+                    Text("Terrain")
+                }
+            }
+            item {
+                Button(onClick = { selectedMapType = MapType.SATELLITE }) {
+                    Text("Satellite")
+                }
+            }
         }
     }
 }
